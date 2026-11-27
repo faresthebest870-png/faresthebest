@@ -1,325 +1,81 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
-<title>Voice Reminder App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body{
-    font-family:Arial,sans-serif;
-    background:#1e293b;
-    color:white;
-    padding:30px;
-}
+<title>Chess Battle</title>
 
-.container{
-    max-width:600px;
-    margin:auto;
-    background:#334155;
-    padding:20px;
-    border-radius:15px;
-}
+<link rel="stylesheet" href="style.css">
 
-input{
-    width:100%;
-    padding:12px;
-    margin:8px 0;
-    border:none;
-    border-radius:8px;
-}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 
-button{
-    padding:12px 18px;
-    margin:5px;
-    border:none;
-    border-radius:8px;
-    background:#22c55e;
-    color:white;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#16a34a;
-}
-
-.reminder{
-    background:#475569;
-    margin-top:10px;
-    padding:12px;
-    border-radius:10px;
-}
-
-#status{
-    color:gold;
-    margin-top:10px;
-}
-</style>
 </head>
 <body>
 
-<div class="container">
+<h1>♟ Chess Battle ♟</h1>
 
-<h1>🔔 Voice Reminder App</h1>
+<div class="setup">
 
 <input
-id="task"
+id="player1"
 type="text"
-placeholder="Enter reminder">
+placeholder="White Player">
 
 <input
-id="time"
-type="time">
+id="player2"
+type="text"
+placeholder="Black Player">
 
-<button onclick="addReminder()">
-➕ Add Reminder
+<button onclick="startGame()">
+Start Game
 </button>
 
-<button onclick="startVoice()">
-🎤 Speak Reminder
+<button onclick="undoMove()">
+Undo
 </button>
-
-<button
-id="muteBtn"
-onclick="toggleMute()">
-🔇 Mute
-</button>
-
-<p id="status"></p>
-
-<h2>Your Reminders</h2>
-
-<div id="reminders"></div>
 
 </div>
 
-<script>
+<div id="creator">
+    Powered by Fares TheBest
+</div>
 
-const reminders = [];
+<div id="status">
+Press Start Game
+</div>
 
-let muted = false;
+<div class="scores">
 
-/* ADD REMINDER */
+<div class="scoreCard">
+White Wins:
+<span id="score1">0</span>
+</div>
 
-function addReminder(){
+<div class="scoreCard">
+Black Wins:
+<span id="score2">0</span>
+</div>
 
-    const task =
-    document.getElementById("task").value;
+</div>
 
-    const time =
-    document.getElementById("time").value;
+<div
+id="capturedBlack"
+class="captured">
+Captured Black Pieces
+</div>
 
-    if(!task || !time){
+<div id="board"></div>
 
-        alert(
-        "Please enter reminder and time"
-        );
+<div
+id="capturedWhite"
+class="captured">
+Captured White Pieces
+</div>
 
-        return;
-    }
+<div id="gameOver"></div>
 
-    reminders.push({
-
-        task:task,
-
-        time:time,
-
-        done:false
-
-    });
-
-    document.getElementById(
-        "task"
-    ).value = "";
-
-    renderReminders();
-
-}
-
-/* DISPLAY REMINDERS */
-
-function renderReminders(){
-
-    const container =
-    document.getElementById(
-        "reminders"
-    );
-
-    container.innerHTML = "";
-
-    reminders.forEach((r)=>{
-
-        container.innerHTML +=
-        `
-        <div class="reminder">
-
-            <strong>${r.task}</strong>
-
-            <br>
-
-            ⏰ ${r.time}
-
-        </div>
-        `;
-
-    });
-
-}
-
-/* VOICE INPUT */
-
-function startVoice(){
-
-    const SpeechRecognition =
-
-    window.SpeechRecognition ||
-
-    window.webkitSpeechRecognition;
-
-    if(!SpeechRecognition){
-
-        alert(
-        "Speech Recognition not supported"
-        );
-
-        return;
-    }
-
-    const recognition =
-    new SpeechRecognition();
-
-    recognition.lang =
-    "en-US";
-
-    recognition.start();
-
-    document.getElementById(
-        "status"
-    ).innerText =
-    "🎤 Listening...";
-
-    recognition.onresult =
-    function(event){
-
-        const text =
-
-        event.results[0][0]
-        .transcript;
-
-        document.getElementById(
-            "task"
-        ).value = text;
-
-        document.getElementById(
-            "status"
-        ).innerText =
-        "✅ Voice captured";
-
-    };
-
-}
-
-/* MUTE / UNMUTE */
-
-function toggleMute(){
-
-    muted = !muted;
-
-    const btn =
-    document.getElementById(
-        "muteBtn"
-    );
-
-    if(muted){
-
-        speechSynthesis.cancel();
-
-        btn.innerText =
-        "🔊 Unmute";
-
-    }else{
-
-        btn.innerText =
-        "🔇 Mute";
-
-    }
-
-}
-
-/* CHECK REMINDERS */
-
-setInterval(()=>{
-
-    const now =
-    new Date();
-
-    const currentTime =
-
-    String(
-        now.getHours()
-    ).padStart(2,"0")
-
-    + ":"
-
-    +
-
-    String(
-        now.getMinutes()
-    ).padStart(2,"0");
-
-    reminders.forEach((r)=>{
-
-        if(
-
-            currentTime ===
-            r.time
-
-            &&
-
-            !r.done
-
-        ){
-
-            alert(
-            "🔔 Reminder: "
-            + r.task
-            );
-
-            if(!muted){
-
-                speechSynthesis.cancel();
-
-                const speech =
-
-                new SpeechSynthesisUtterance(
-                    r.task
-                );
-
-                speech.lang =
-                "en-US";
-
-                speechSynthesis.speak(
-                    speech
-                );
-
-            }
-
-            r.done = true;
-
-        }
-
-    });
-
-},1000);
-
-</script>
 <script src="main.js"></script>
-<button onclick="startVoice()">
-🎤 Speak Reminder
-</button>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#22c55e">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 </body>
 </html>
