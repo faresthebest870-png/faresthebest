@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chess Battle</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+</head>
+<body>
+
+<h1>♟ Chess Battle ♟</h1>
+
+<div class="setup">
+
+<input
+id="player1"
+type="text"
+placeholder="White Player">
+
+<input
+id="player2"
+type="text"
+placeholder="Black Player">
+
+<button onclick="startGame()">
+Start Game
+</button>
+
+<button onclick="undoMove()">
+Undo
+</button>
+
+</div>
+
+<div id="creator">
+    Powered by Fares TheBest
+</div>
+
+<div id="status">
+Press Start Game
+</div>
+
+<div class="scores">
+
+<div class="scoreCard">
+White Wins:
+<span id="score1">0</span>
+</div>
+
+<div class="scoreCard">
+Black Wins:
+<span id="score2">0</span>
+</div>
+
+</div>
+
+<div
+id="capturedBlack"
+class="captured">
+Captured Black Pieces
+</div>
+
+<div id="board"></div>
+
+<div
+id="capturedWhite"
+class="captured">
+Captured White Pieces
+</div>
+
+<div id="gameOver"></div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
