@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="google-site-verification" content="2Nydh6mKjFPcEf7Q86Ydt9tIxETPh1kcCxogBWb2jvM" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -8,7 +9,7 @@
 
 <link rel="stylesheet" href="style.css">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
 
 </head>
 <body>
@@ -33,6 +34,10 @@ Start Game
 
 <button onclick="undoMove()">
 Undo
+</button>
+
+<button onclick="saveGame()">
+Save Game
 </button>
 
 </div>
@@ -75,6 +80,13 @@ Captured White Pieces
 
 <div id="gameOver"></div>
 
+<section id="history" aria-labelledby="historyTitle">
+    <h2 id="historyTitle">Game History</h2>
+    <p id="historyMessage" role="status">No saved games yet.</p>
+    <ol id="historyList"></ol>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="main.js"></script>
 
 </body>

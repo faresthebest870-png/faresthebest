@@ -180,6 +180,26 @@ filter:brightness(1.07);
 
 }
 
+.piece-white{
+
+color:#fff;
+
+-webkit-text-stroke:1px #000;
+
+text-shadow:0 1px 3px #000;
+
+}
+
+.piece-black{
+
+color:#000;
+
+-webkit-text-stroke:1px #fff;
+
+text-shadow:0 1px 2px #fff;
+
+}
+
 .white{
 
 background:#f0d9b5;
@@ -247,6 +267,120 @@ min-height:70px;
 
 text-shadow:
 0 0 15px rgba(255,0,0,.6);
+
+}
+
+#history{
+
+width:min(95vw,640px);
+
+margin:20px auto;
+
+padding:16px;
+
+background:#334155;
+
+border-radius:12px;
+
+text-align:left;
+
+}
+
+#history h2{
+
+text-align:center;
+
+margin-bottom:10px;
+
+}
+
+#historyMessage{
+
+text-align:center;
+
+margin-bottom:10px;
+
+}
+
+#historyList{
+
+padding-left:28px;
+
+}
+
+#historyList li{
+
+padding:10px 0;
+
+border-top:1px solid #64748b;
+
+overflow-wrap:anywhere;
+
+}
+
+#historyList .historyActions{
+
+display:flex;
+
+align-items:flex-start;
+
+gap:8px;
+
+}
+
+#historyList .historyOpen{
+
+display:block;
+
+width:auto;
+
+flex:1;
+
+padding:8px;
+
+background:transparent;
+
+color:#fff;
+
+text-align:left;
+
+font-weight:normal;
+
+transform:none;
+
+}
+
+#historyList .historyOpen:hover{
+
+background:#475569;
+
+transform:none;
+
+}
+
+#historyList .historyDelete{
+
+flex:0 0 auto;
+
+padding:8px 10px;
+
+background:#b91c1c;
+
+}
+
+#historyList .historyDelete:hover{
+
+background:#dc2626;
+
+}
+
+#historyList .historyOpen span{
+
+display:block;
+
+margin-top:5px;
+
+color:#cbd5e1;
 
 }
 
